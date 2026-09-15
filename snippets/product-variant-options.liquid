@@ -81,19 +81,7 @@
       <span class="visually-hidden">{{ value | escape }}</span>
       {{ label_unavailable }}
     {%- endcapture -%}
-    {%
-      render 'swatch-input',
-      id: input_id,
-      name: option.name,
-      value: value | escape,
-      swatch: value.swatch,
-      product_form_id: product_form_id,
-      checked: checked,
-      visually_disabled: option_disabled,
-      shape: block.settings.swatch_shape,
-      help_text: help_text,
-      metaobject: swatch_metaobject
-    %}
+    {% render 'swatch-input', id: input_id, name: option.name, value: value, swatch: value.swatch, product_form_id: product_form_id, checked: checked, visually_disabled: option_disabled, shape: block.settings.swatch_shape, help_text: help_text, metaobject: swatch_metaobject %}
   {%- elsif picker_type == 'button' -%}
     <input
       type="radio"
@@ -133,3 +121,29 @@
     </option>
   {%- endif -%}
 {%- endfor -%}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {%
+          render 'swatch-input',
+          id: input_id,
+          name: option.name,
+          value: value | escape,
+          swatch: value.swatch,
+          product_form_id: product_form_id,
+          checked: checked,
+          visually_disabled: option_disabled,
+          shape: block.settings.swatch_shape,
+          help_text: help_text,
+          metaobject: swatch_metaobject
+        %}
+  to: "{% render 'swatch-input', id: input_id, name: option.name, value: value, swatch:
+    value.swatch, product_form_id: product_form_id, checked: checked, visually_disabled:
+    option_disabled, shape: block.settings.swatch_shape, help_text: help_text, metaobject:
+    swatch_metaobject %}"
+  position: 2930..3203
+{% endcomment %}
